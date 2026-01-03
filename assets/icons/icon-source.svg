@@ -1,0 +1,51 @@
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#007AFF"/>
+      <stop offset="100%" style="stop-color:#0055CC"/>
+    </linearGradient>
+    <linearGradient id="nodeGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#FFFFFF"/>
+      <stop offset="100%" style="stop-color:#E8E8E8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1024" height="1024" rx="224" fill="url(#bgGradient)"/>
+
+  <!-- Connection lines -->
+  <g stroke="#FFFFFF" stroke-width="24" stroke-linecap="round" opacity="0.6">
+    <!-- L shape connections -->
+    <line x1="300" y1="280" x2="300" y2="744"/>
+    <line x1="300" y1="744" x2="600" y2="744"/>
+
+    <!-- Diagonal connections to outer nodes -->
+    <line x1="300" y1="280" x2="500" y2="380"/>
+    <line x1="600" y1="744" x2="724" y2="600"/>
+    <line x1="300" y1="512" x2="512" y2="512"/>
+  </g>
+
+  <!-- Main nodes (connection points) -->
+  <g fill="url(#nodeGradient)">
+    <!-- Top of L -->
+    <circle cx="300" cy="280" r="64"/>
+    <!-- Middle of L vertical -->
+    <circle cx="300" cy="512" r="56"/>
+    <!-- Corner of L -->
+    <circle cx="300" cy="744" r="72"/>
+    <!-- End of L horizontal -->
+    <circle cx="600" cy="744" r="64"/>
+
+    <!-- Connected nodes -->
+    <circle cx="500" cy="380" r="48"/>
+    <circle cx="512" cy="512" r="52"/>
+    <circle cx="724" cy="600" r="48"/>
+  </g>
+
+  <!-- Inner dots for depth -->
+  <g fill="#007AFF" opacity="0.3">
+    <circle cx="300" cy="280" r="32"/>
+    <circle cx="300" cy="744" r="36"/>
+    <circle cx="600" cy="744" r="32"/>
+  </g>
+</svg>

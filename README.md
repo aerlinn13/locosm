@@ -1,97 +1,170 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# Locosm
 
-# Getting Started
+**Offline-first social discovery app** - Meet friends of friends and venue regulars through Bluetooth sync.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## Features
 
-## Step 1: Start Metro
+- **Peer-to-peer sync** via Bluetooth Low Energy
+- **Friends of friends** discovery
+- **Venue regulars** - discover people who frequent the same places
+- **100% offline** - no internet or servers required
+- **Privacy first** - all data stays on your device
+- **Data expiration** - synced data expires after 100 days
+- **Dark mode** support
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+## Tech Stack
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+- React Native 0.78+
+- TypeScript
+- Redux Toolkit with redux-persist
+- React Navigation 7
+- react-native-ble-plx for Bluetooth
 
-```sh
-# Using npm
+## Getting Started
+
+### Prerequisites
+
+- Node.js 18+
+- React Native CLI
+- Xcode 15+ (for iOS)
+- Android Studio (for Android)
+- CocoaPods (for iOS)
+
+### Installation
+
+```bash
+# Install dependencies
+npm install
+
+# iOS only - install pods
+cd ios && pod install && cd ..
+```
+
+### Running the App
+
+```bash
+# Start Metro bundler
 npm start
 
-# OR using Yarn
-yarn start
-```
+# Run on iOS
+npm run ios
 
-## Step 2: Build and run your app
-
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
-
-### Android
-
-```sh
-# Using npm
+# Run on Android
 npm run android
-
-# OR using Yarn
-yarn android
 ```
+
+## Project Structure
+
+```
+src/
+├── app/              # Redux store setup
+├── components/       # Shared UI components
+│   └── ui/          # Reusable UI kit
+├── config/          # App configuration
+├── constants/       # BLE UUIDs, expiration days
+├── contexts/        # React contexts (Theme)
+├── dev/             # Development utilities
+├── features/        # Feature modules
+│   ├── connections/ # Connections management
+│   ├── profile/     # User profile
+│   ├── settings/    # App settings
+│   ├── sync/        # BLE sync functionality
+│   └── venues/      # Venue features
+├── navigation/      # React Navigation setup
+├── services/        # Core services
+│   ├── ble/         # Bluetooth services
+│   ├── expiration/  # Data expiration
+│   └── storage/     # AsyncStorage wrapper
+├── types/           # TypeScript types
+└── utils/           # Utility functions
+```
+
+## Building for Production
 
 ### iOS
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
+1. Open `ios/Locosm.xcworkspace` in Xcode
+2. Select "Any iOS Device" as the build target
+3. Product → Archive
+4. Distribute to App Store or export IPA
 
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
+### Android
 
-```sh
-bundle install
+```bash
+# Generate release keystore (first time only)
+cd android/app
+keytool -genkeypair -v -storetype PKCS12 -keystore locosm-release.keystore -alias locosm -keyalg RSA -keysize 2048 -validity 10000
+
+# Build release APK
+cd android && ./gradlew assembleRelease
+
+# Build release AAB (for Play Store)
+cd android && ./gradlew bundleRelease
 ```
 
-Then, and every time you update your native dependencies, run:
+See `android/RELEASE_SIGNING.md` for detailed signing instructions.
 
-```sh
-bundle exec pod install
+## App Icons
+
+1. Create a 1024x1024 PNG icon at `assets/icons/icon-1024.png`
+2. Run the icon generator:
+   ```bash
+   chmod +x scripts/generate-icons.sh
+   ./scripts/generate-icons.sh
+   ```
+
+Or use an online tool like [AppIcon.co](https://appicon.co) and replace the generated files.
+
+## Configuration
+
+### Feature Flags
+
+Edit `src/config/app.ts`:
+
+```typescript
+features: {
+  realBluetooth: true,  // Enable real BLE in production
+  devTools: false,      // Hide dev tools in production
+}
 ```
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+### BLE Settings
 
-```sh
-# Using npm
-npm run ios
+Edit `src/constants/ble.ts` for Bluetooth configuration:
+- Service UUID
+- Characteristic UUIDs
+- Scan/connection timeouts
 
-# OR using Yarn
-yarn ios
-```
+## Testing
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+### Development Mode
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+The app includes a simulation mode for testing without real Bluetooth:
 
-## Step 3: Modify your app
+1. Go to Settings → Developer Tools
+2. Tap "Seed Mock Data" to add test data
+3. The Sync screen will show simulated nearby devices
 
-Now that you have successfully run the app, let's make changes!
+### Real Device Testing
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+1. Set `realBluetooth: true` in config
+2. Build and install on two physical devices
+3. Both devices open the Sync screen
+4. Tap on a discovered device to initiate sync
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+## Privacy
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+- No user accounts required
+- No data sent to servers
+- All data stored locally with encryption
+- Synced data expires after 100 days
+- Users can delete all data at any time
 
-## Congratulations! :tada:
+## License
 
-You've successfully run and modified your React Native App. :partying_face:
+MIT
 
-### Now what?
+## Links
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+- [Privacy Policy](assets/store/PRIVACY_POLICY.md)
+- [App Store Listing](assets/store/APP_STORE_LISTING.md)
